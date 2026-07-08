@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lipo 360 — Vie Belle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css"/>
+  <link rel="stylesheet" href="styles/sections.css"/>
+  <link rel="stylesheet" href="styles/motion.css"/>
+  <link rel="stylesheet" href="styles/lightbox.css"/>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    /* ── Hero estilo "lux" (como el inicio) ── */
+    .pl-hero { position: relative; padding-top: clamp(10px,1.5vw,20px); padding-bottom: clamp(40px,5vw,64px); overflow: hidden; }
+    .pl-hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    @media (min-width: 1000px) { .pl-hero-grid { grid-template-columns: 1fr 0.95fr; gap: 48px; } }
+    .pl-crumbs { display: flex; gap: 9px; align-items: center; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vb-ink-soft); margin-bottom: 16px; }
+    .pl-crumbs a:hover { color: var(--vb-gold-d); }
+    .pl-hero h1 { font-family: var(--ff-display); font-weight: 500; font-size: clamp(30px,3.6vw,50px); line-height: 1.06; margin: 14px 0 18px; }
+    .pl-hero h1 em { font-style: italic; color: var(--vb-gold); }
+    .pl-lede { font-size: 14px; line-height: 1.7; color: var(--vb-ink-soft); max-width: 52ch; margin: 0 0 26px; }
+    .pl-features { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 28px; }
+    .pl-feature { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; width: 120px; }
+    .pl-feature-ic { width: 64px; height: 64px; border-radius: 999px; border: 1px solid rgba(13,27,42,0.45); display: inline-flex; align-items: center; justify-content: center; color: var(--vb-gold); background: rgba(255,255,255,0.5); }
+    .pl-feature strong { font-size: 13px; color: var(--vb-ink); }
+    .pl-feature span { font-size: 12px; color: var(--vb-ink-soft); line-height: 1.35; }
+    .pl-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pl-hero-art { position: relative; }
+    .pl-hero-img { border-radius: 28px; overflow: hidden; aspect-ratio: 29/20; max-height: 56vh; width: 100%; box-shadow: 0 30px 80px rgba(13,27,42,0.18); }
+    .pl-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Facts compactos ── */
+    .pl-facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--vb-line); border: 1px solid var(--vb-line); border-radius: 16px; overflow: hidden; margin-top: 28px; }
+    @media (min-width: 700px) { .pl-facts { grid-template-columns: repeat(4,1fr); } }
+    .pl-fact { background: rgba(255,255,255,0.6); padding: 16px 18px; display: flex; flex-direction: column; gap: 3px; }
+    .pl-fact-l { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #0D1B2A; }
+    .pl-fact-v { font-family: var(--ff-display); font-size: 18px; color: var(--vb-ink); }
+
+    /* ── Cuerpo de contenido (texto-dominante) ── */
+    .pl-body { padding-block: clamp(56px,7vw,100px); }
+    .pl-body-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+    @media (min-width: 980px) { .pl-body-grid { grid-template-columns: 1.6fr 1fr; gap: 72px; align-items: start; } }
+    .pl-prose .eyebrow { display: inline-block; margin-bottom: 12px; }
+    .pl-prose h2 { font-family: var(--ff-display); font-weight: 500; font-size: clamp(24px,2.6vw,34px); line-height: 1.14; margin: 0 0 16px; }
+    .pl-prose h2 em { font-style: italic; color: var(--vb-gold); }
+    .pl-prose h3 { font-family: var(--ff-display); font-weight: 500; font-size: 20px; margin: 36px 0 10px; }
+    .pl-prose p { font-size: 14.5px; line-height: 1.8; color: var(--vb-ink-soft); margin: 0 0 16px; max-width: 64ch; }
+    .pl-prose ul { list-style: none; padding: 0; margin: 8px 0 16px; display: flex; flex-direction: column; gap: 10px; }
+    .pl-prose ul li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.6; color: var(--vb-ink-soft); }
+    .pl-prose ul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 999px; background: var(--vb-gold); }
+
+    /* aside sticky con datos + imagen única + CTA */
+    .pl-aside { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 20px; }
+    .pl-aside-img { border-radius: 18px; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 18px 48px rgba(13,27,42,0.14); cursor: zoom-in; }
+    .pl-aside-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .pl-aside-img:hover img { transform: scale(1.04); }
+    .pl-card { background: rgba(255,255,255,0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.6); border-radius: 18px; padding: 24px; box-shadow: 0 14px 40px rgba(13,27,42,0.1); }
+    .pl-card h4 { font-family: var(--ff-display); font-size: 18px; margin: 0 0 6px; }
+    .pl-card p { font-size: 13px; color: var(--vb-ink-soft); line-height: 1.6; margin: 0 0 16px; }
+    .pl-card .btn { width: 100%; justify-content: center; }
+
+    /* ── Antes y después (formato glass de la referencia) ── */
+    .pl-ba-sec { padding-block: clamp(48px,6vw,90px); }
+    .pl-ba-head { text-align: center; max-width: 46ch; margin: 0 auto clamp(28px,4vw,44px); }
+    .pl-ba-head .eyebrow { display: inline-block; margin-bottom: 10px; }
+    .pl-ba-head h2 { font-family: var(--ff-display); font-weight: 500; font-size: clamp(24px,2.8vw,36px); margin: 0; line-height: 1.12; }
+    .pl-ba-head h2 em { font-style: italic; color: var(--vb-gold); }
+    .pl-ba-panel { position: relative; max-width: 720px; margin: 0 auto; background: rgba(255,255,255,0.62); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.65); border-radius: 22px; box-shadow: 0 18px 50px rgba(13,27,42,0.14); padding: 22px; }
+    .pl-ba-kicker { font-family: var(--ff-body); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #0D1B2A; }
+    .pl-ba-pair { display: flex; align-items: stretch; gap: 0; margin-top: 14px; }
+    .pl-ba-pair figure { margin: 0; flex: 1; }
+    .pl-ba-pair img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+    .pl-ba-pair figure:first-child img { border-radius: 14px 0 0 14px; }
+    .pl-ba-pair figure:last-child img { border-radius: 0 14px 14px 0; }
+    .pl-ba-pair figcaption { text-align: center; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vb-ink-soft); margin-top: 10px; }
+    .pl-ba-plus { align-self: center; z-index: 2; margin-inline: -16px; width: 36px; height: 36px; border-radius: 999px; background: var(--vb-white); color: var(--vb-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 6px 18px rgba(13,27,42,0.2); }
+    .pl-ba-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .pl-ba-tab { background: transparent; border: 1px solid var(--vb-line); border-radius: 999px; padding: 8px 16px; font-family: var(--ff-body); font-size: 11px; letter-spacing: 0.04em; color: var(--vb-ink); cursor: pointer; transition: all .25s ease; }
+    .pl-ba-tab[data-active="true"] { background: #0D1B2A; border-color: #0D1B2A; color: var(--vb-white); }
+    .pl-ba-note { text-align: center; font-size: 11px; color: var(--vb-ink-soft); margin: 18px auto 0; max-width: 52ch; font-style: italic; }
+
+    /* ── FAQ ── */
+    .pl-faq-sec { padding-block: clamp(56px,7vw,100px); }
+    .pl-faq { max-width: 760px; margin: 24px auto 0; }
+    .pl-faq-item { border-bottom: 1px solid var(--vb-line); }
+    .pl-faq-q { width: 100%; background: transparent; border: 0; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--ff-display); font-size: 17px; text-align: left; cursor: pointer; color: var(--vb-ink); }
+    .pl-faq-ic { width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--vb-line); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--vb-gold-d); transition: transform .35s ease; }
+    .pl-faq-item[data-open="true"] .pl-faq-ic { transform: rotate(45deg); }
+    .pl-faq-a { overflow: hidden; max-height: 0; transition: max-height .5s ease, padding .35s ease; }
+    .pl-faq-item[data-open="true"] .pl-faq-a { max-height: 400px; padding-bottom: 20px; }
+    .pl-faq-a p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--vb-ink-soft); max-width: 62ch; }
+
+    /* ── CTA ── */
+    .pl-cta { padding-block: clamp(56px,7vw,100px); text-align: center; }
+    .pl-cta h2 { font-family: var(--ff-display); font-weight: 500; font-size: clamp(26px,3vw,40px); margin: 12px auto 14px; max-width: 20ch; line-height: 1.12; }
+    .pl-cta h2 em { font-style: italic; color: var(--vb-gold); }
+    .pl-cta p { font-size: 14px; color: var(--vb-ink-soft); max-width: 48ch; margin: 0 auto 28px; }
+    .pl-cta-actions { display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  </style>
+  <link rel="stylesheet" href="styles/lux.css"/>
+  <link rel="stylesheet" href="styles/mobile.css"/>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="scripts/credenciales.js"></script>
+  <script type="text/babel" src="scripts/logo.jsx"></script>
+  <script type="text/babel" src="scripts/motion.jsx"></script>
+  <script type="text/babel" src="scripts/lightbox.jsx"></script>
+  <script type="text/babel" src="scripts/sections.jsx"></script>
+  <script type="text/babel" src="scripts/hero-lux.jsx"></script>
+  <script type="text/babel">
+    function FAQItem({ q, a }) {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <div className="pl-faq-item" data-open={open}>
+          <button className="pl-faq-q" onClick={() => setOpen(!open)}>
+            <span>{q}</span>
+            <span className="pl-faq-ic" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+            </span>
+          </button>
+          <div className="pl-faq-a"><p>{a}</p></div>
+        </div>
+      );
+    }
+
+    function BeforeAfter({ lb }) {
+      const cases = [
+        { name: 'Caso 01', before: 'assets/antes-despues/ba-before.jpg', after: 'assets/antes-despues/ba-after.jpg' },
+        { name: 'Caso 02', before: 'assets/servicios/marked-abdomen.jpg', after: 'assets/antes-despues/ba-after.jpg' },
+        { name: 'Caso 03', before: 'assets/antes-despues/lipo360-before.jpg', after: 'assets/antes-despues/lipo360-after.jpg' },
+      ];
+      const [active, setActive] = React.useState(0);
+      const c = cases[active];
+      return (
+        <section className="pl-ba-sec container">
+          <div className="pl-ba-head" data-reveal>
+            <span className="eyebrow">Resultados reales</span>
+            <h2>Antes y <em>después.</em></h2>
+          </div>
+          <div className="pl-ba-panel" data-reveal style={{'--delay':'120ms'}}>
+            <span className="pl-ba-kicker">{c.name}</span>
+            <div className="pl-ba-pair">
+              <figure onClick={() => lb.open([c.before, c.after], 0, c.name)} style={{cursor:'zoom-in'}}>
+                <img src={c.before} alt="Antes"/>
+                <figcaption>Antes</figcaption>
+              </figure>
+              <span className="pl-ba-plus">+</span>
+              <figure onClick={() => lb.open([c.before, c.after], 1, c.name)} style={{cursor:'zoom-in'}}>
+                <img src={c.after} alt="Después"/>
+                <figcaption>Después</figcaption>
+              </figure>
+            </div>
+            <div className="pl-ba-tabs">
+              {cases.map((cc, i) => (
+                <button key={cc.name} className="pl-ba-tab" data-active={i === active} onClick={() => setActive(i)}>{cc.name}</button>
+              ))}
+            </div>
+          </div>
+          <p className="pl-ba-note">* Imágenes referenciales. La galería de casos reales se publicará con consentimiento expreso de cada paciente.</p>
+        </section>
+      );
+    }
+
+    function LipoDetail() {
+      const lb = useLightbox();
+      const reveal = useReveal();
+      const heroImg = 'assets/servicios/hero-body.jpg';
+      const asideImg = 'assets/servicios/marked-abdomen.jpg';
+      const zones = ['Abdomen','Cintura','Flancos','Espalda baja'];
+      const features = [
+        { ic: LuxIcons.body,   t: '360°', s: 'Tronco completo en una sesión' },
+        { ic: LuxIcons.leaf,   t: 'Recuperación', s: 'guiada y acompañada' },
+        { ic: LuxIcons.target, t: 'Resultados', s: 'naturales y duraderos' },
+      ];
+      const faqs = [
+        { q: '¿Soy candidata a Lipo 360?', a: 'Los candidatos ideales mantienen un peso estable, gozan de buen estado de salud general y presentan depósitos de grasa localizada resistentes a dieta y ejercicio. La indicación definitiva siempre surge de una evaluación presencial donde se valoran antecedentes médicos, calidad de la piel y expectativas.' },
+        { q: '¿Es lo mismo que una liposucción tradicional?', a: 'No. La liposucción convencional trata zonas aisladas; Lipo 360 aborda el tronco de forma circunferencial —abdomen, cintura, flancos y espalda baja— en un mismo acto quirúrgico, buscando una transición armónica del contorno en lugar de una corrección puntual.' },
+        { q: '¿Cuánto dura la intervención y la internación?', a: 'La cirugía toma entre 4 y 5 horas bajo anestesia general. En la mayoría de los casos es un procedimiento ambulatorio: la paciente egresa el mismo día con su faja de compresión y las indicaciones de cuidado.' },
+        { q: '¿Cómo es el postoperatorio?', a: 'Las primeras 72 horas requieren reposo relativo. La faja de compresión es de uso continuo durante las primeras semanas. Programamos controles a los 7, 15, 30 y 90 días, y de ser necesario, sesiones de drenaje y faja-terapia para optimizar el resultado.' },
+        { q: '¿Cuándo se aprecia el resultado definitivo?', a: 'Los cambios son visibles desde las primeras semanas, pero el contorno final se estabiliza entre los 3 y 6 meses, cuando la inflamación cede por completo y los tejidos se adaptan a su nueva forma.' },
+        { q: '¿El resultado es permanente?', a: 'Las células grasas removidas no se regeneran. Manteniendo un peso estable y hábitos saludables, el resultado es duradero en el tiempo.' },
+      ];
+      return (
+        <div data-screen-label="Servicio — Lipo 360" ref={reveal}>
+          <Nav/>
+
+          {/* HERO estilo inicio */}
+          <section className="pl-hero container">
+            <div className="pl-hero-grid">
+              <div className="pl-hero-copy" data-reveal>
+                <div className="pl-crumbs">
+                  <a href="servicios.html">Servicios</a><span>/</span><span>Corporal</span><span>/</span><span style={{color:'#0D1B2A'}}>Lipo 360</span>
+                </div>
+                <span className="eyebrow">Corporal · Quirúrgico</span>
+                <h1>Define tu figura, <br/><em>sin complicaciones.</em></h1>
+                <p className="pl-lede">
+                  Lipo 360 es nuestra técnica insignia de lipoescultura circunferencial:
+                  esculpe abdomen, cintura, flancos y espalda baja en una sola sesión para
+                  devolver armonía y proporción a tu silueta, con resultados de aspecto natural.
+                </p>
+                <div className="pl-features">
+                  {features.map((f,i) => (
+                    <div className="pl-feature" key={i}>
+                      <span className="pl-feature-ic">{f.ic}</span>
+                      <div><strong>{f.t}</strong><br/><span>{f.s}</span></div>
+                    </div>
+                  ))}
+                </div>
+                <div className="pl-hero-cta">
+                  <a href="index.html#contacto" className="btn btn-gold">Agendar consulta</a>
+                  <a href={VB_WA('servicio', 'Lipo 360')} className="btn btn-ghost-light"><Icon.whatsapp/> WhatsApp</a>
+                </div>
+              </div>
+
+              <div className="pl-hero-art" data-reveal="right" style={{'--delay':'150ms'}}>
+                <div className="pl-hero-img"><img src={heroImg} alt="Lipo 360"/></div>
+              </div>
+            </div>
+          </section>
+
+          {/* CUERPO texto-dominante + aside */}
+          <section className="pl-body container">
+            <div className="pl-body-grid">
+              <div className="pl-prose" data-reveal>
+                <span className="eyebrow">En qué consiste</span>
+                <h2>Un abordaje integral del contorno, <em>no una corrección aislada.</em></h2>
+                <p>
+                  Lipo 360 es una técnica avanzada de lipoescultura que trata el tronco de manera
+                  circunferencial. A diferencia de la liposucción tradicional —enfocada en una zona
+                  específica— este procedimiento redefine el abdomen, la cintura, los flancos y la
+                  espalda baja como un conjunto, logrando transiciones suaves y una silueta equilibrada
+                  vista desde cualquier ángulo.
+                </p>
+                <p>
+                  El objetivo no es la pérdida de peso, sino la redefinición de proporciones. Mediante
+                  cánulas de fino calibre, el cirujano aspira los depósitos de grasa resistentes y, cuando
+                  el caso lo amerita, los reposiciona para resaltar la curvatura natural del cuerpo. El
+                  resultado busca verse armónico y nunca artificial.
+                </p>
+
+                <h3>Beneficios principales</h3>
+                <ul>
+                  <li>Definición de la cintura y el abdomen en un solo acto quirúrgico.</li>
+                  <li>Tratamiento circunferencial: armonía vista de frente, perfil y espalda.</li>
+                  <li>Incisiones milimétricas que se disimulan en pliegues naturales.</li>
+                  <li>Resultados duraderos al mantener un peso y hábitos estables.</li>
+                </ul>
+
+                <h3>¿Para quién está indicado?</h3>
+                <p>
+                  El procedimiento ofrece sus mejores resultados en personas con peso estable, buena calidad
+                  y elasticidad de la piel, y depósitos de grasa localizados que no responden a la dieta ni
+                  al ejercicio. Toda candidatura se confirma en consulta presencial, donde evaluamos tu
+                  anatomía, historia clínica y expectativas para definir un plan a tu medida.
+                </p>
+              </div>
+
+              <aside className="pl-aside" data-reveal="right" style={{'--delay':'150ms'}}>
+                <div className="pl-aside-img" onClick={() => lb.open([asideImg], 0, 'Lipo 360 — resultado referencial')}>
+                  <img src={asideImg} alt="Resultado referencial — Lipo 360"/>
+                </div>
+                <div className="pl-card">
+                  <h4>Evaluación personalizada</h4>
+                  <p>Cada cuerpo es distinto. Agenda una consulta y diseñamos un plan a tu medida, sin compromiso.</p>
+                  <a href="index.html#contacto" className="btn btn-gold">Agendar consulta</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          {/* ANTES Y DESPUÉS — formato glass referencia */}
+          <BeforeAfter lb={lb}/>
+
+          {/* FAQ */}
+          <section className="pl-faq-sec container">
+            <div style={{textAlign:'center', maxWidth:'46ch', margin:'0 auto'}} data-reveal>
+              <span className="eyebrow" style={{display:'inline-block'}}>Preguntas frecuentes</span>
+              <h2 style={{fontFamily:'var(--ff-display)', fontWeight:500, fontSize:'clamp(24px,2.8vw,36px)', margin:'10px 0 0', lineHeight:1.12}}>
+                Resolvemos tus <em style={{fontStyle:'italic', color:'var(--vb-gold)'}}>dudas.</em>
+              </h2>
+            </div>
+            <div className="pl-faq">
+              {faqs.map(f => <FAQItem key={f.q} q={f.q} a={f.a}/>)}
+            </div>
+          </section>
+
+          {/* CTA */}
+          <section className="pl-cta container" data-reveal>
+            <span className="eyebrow" style={{display:'inline-block'}}>Da el primer paso</span>
+            <h2>¿Es Lipo 360 <em>para ti?</em></h2>
+            <p>Conversemos. En tu primera consulta evaluamos tu caso de forma personalizada y resolvemos todas tus inquietudes.</p>
+            <div className="pl-cta-actions">
+              <a href="index.html#contacto" className="btn btn-gold">Agendar consulta</a>
+              <a href={VB_WA('servicio', 'Lipo 360')} className="btn btn-ghost-light"><Icon.whatsapp/> Escribir por WhatsApp</a>
+            </div>
+          </section>
+
+          <Footer/>
+          <WhatsAppFloat/>
+          {lb.node}
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<LipoDetail/>);
+  </script>
+  <script src="scripts/title-reveal.js" defer></script>
+</body>
+</html>

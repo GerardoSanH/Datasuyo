@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Vie Belle — Manual de contenido para validación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  :root{
+    --azul:#0D1B2A; --tinta:#22303d; --suave:#5A6470; --linea:#DDDFE2; --marfil:#FAF7F2;
+  }
+  doc-page{ font-family:'Montserrat',system-ui,sans-serif; color:var(--tinta); font-size:10.5pt; line-height:1.55; }
+  h1,h2,h3{ font-family:'Playfair Display',Georgia,serif; font-weight:500; color:var(--azul); }
+  h1{ font-size:26pt; line-height:1.15; margin:0 0 6pt; }
+  h2{ font-size:17pt; margin:0; }
+  h3{ font-size:12.5pt; margin:0; }
+  p{ margin:0 0 8pt; }
+  .eyebrow{ font-size:8pt; letter-spacing:.24em; text-transform:uppercase; color:var(--azul); font-weight:700; }
+  .muted{ color:var(--suave); }
+  .small{ font-size:8.5pt; }
+
+  /* Portada / intro */
+  .cover{ border-bottom:2px solid var(--azul); padding-bottom:18pt; margin-bottom:18pt; }
+  .howto{ background:var(--marfil); border:1px solid var(--linea); border-radius:6pt; padding:12pt 14pt; margin:0 0 16pt; break-inside:avoid; }
+  .howto h3{ margin-bottom:4pt; }
+  .howto ol{ margin:0; padding-left:14pt; }
+  .howto li{ margin-bottom:3pt; }
+
+  /* Página (capítulo) */
+  .page-chapter{ break-before:page; border-bottom:2px solid var(--azul); padding-bottom:8pt; margin:0 0 14pt; display:flex; align-items:baseline; justify-content:space-between; gap:12pt; }
+  .page-chapter .file{ font-size:8.5pt; color:var(--suave); }
+
+  /* Bloque */
+  .blk{ margin:0 0 18pt; }
+  .bhead{ display:flex; align-items:baseline; gap:8pt; border-bottom:1.5px solid var(--azul); padding-bottom:4pt; margin-bottom:8pt; break-after:avoid; }
+  .bcode{ font-weight:700; font-size:9pt; color:#fff; background:var(--azul); border-radius:3pt; padding:1pt 6pt; letter-spacing:.06em; white-space:nowrap; }
+  .bwhere{ margin-left:auto; font-size:8pt; color:var(--suave); text-align:right; }
+
+  /* Tabla de textos */
+  table.tx{ width:100%; border-collapse:collapse; font-size:9.5pt; }
+  table.tx th{ text-align:left; font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); font-weight:600; padding:3pt 6pt; border-bottom:1px solid var(--azul); }
+  table.tx td{ vertical-align:top; padding:5pt 6pt; border-bottom:1px solid var(--linea); }
+  table.tx tr{ break-inside:avoid; }
+  td.el{ width:19%; font-size:8.5pt; color:var(--suave); }
+  td.obs{ width:26%; }
+  td.obs .obs-edit{
+    display:block; min-height:24pt; border-bottom:1px dotted #b8bcc0;
+    outline:none; font-size:9pt; color:#8a4b00; font-family:'Montserrat',system-ui,sans-serif;
+    padding:1pt 2pt; cursor:text;
+  }
+  td.obs .obs-edit:empty::before{ content:'Escribe aquí…'; color:#c4c8cc; font-style:italic; }
+  td.obs .obs-edit:focus{ background:#FDF8EF; border-bottom-color:var(--azul); }
+  @media print { td.obs .obs-edit:empty::before{ content:''; } }
+  .obs-line{ border-bottom:1px dotted #b8bcc0; height:12pt; }
+  .flag{ display:inline-block; font-size:7pt; font-weight:700; letter-spacing:.06em; color:#8a4b00; background:#FBF0DF; border:1px solid #ECD9BC; border-radius:3pt; padding:0.5pt 4pt; margin-top:2pt; white-space:nowrap; }
+
+  /* Imágenes */
+  .imgs{ display:flex; flex-wrap:wrap; gap:8pt; margin-top:8pt; }
+  .imgc{ width:118pt; break-inside:avoid; border:1px solid var(--linea); border-radius:4pt; padding:5pt; }
+  .imgc img{ width:100%; height:64pt; object-fit:cover; border-radius:3pt; display:block; background:#eee; }
+  .imgc .fn{ font-size:7.5pt; font-weight:600; color:var(--azul); margin-top:4pt; word-break:break-all; }
+  .imgc .reuse{ font-size:7pt; color:var(--suave); line-height:1.4; }
+  .imgc .sz{ font-size:7pt; color:var(--azul); font-weight:600; margin-top:1pt; }
+  .imgs-title{ font-size:7.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--suave); font-weight:600; margin-top:8pt; }
+
+  .note{ font-size:8.5pt; color:var(--suave); font-style:italic; margin-top:6pt; }
+</style>
+</head>
+<body>
+<doc-page size="letter" margin="0.7in">
+
+  <!-- ══════════ PORTADA ══════════ -->
+  <div class="cover">
+    <span class="eyebrow">Vie Belle · Documento de trabajo</span>
+    <h1>Manual de contenido<br/>para validación</h1>
+    <p class="muted">Todos los textos e imágenes del sitio web, organizados página por página y bloque por bloque, en el mismo orden en que aparecen al navegar. Versión: Julio 2026.</p>
+    <p class="small muted" style="margin-top:4pt;">Documento elaborado por <b>Datasuyo</b>.</p>
+  </div>
+
+  <div class="howto">
+    <h3>Cómo usar este documento</h3>
+    <ul style="margin:0; padding-left:14pt;">
+      <li>Revisa cada fila. Si el texto está bien, no anotes nada; si hay que cambiarlo, escribe la corrección en <b>Observaciones</b> (ej. "IN-03, tarjeta 2: cambiar descripción").</li>
+      <li>Las filas con <span class="flag">⚠ VALIDAR DATO</span> tienen cifras o datos inventados por IA: confirmarlos o reemplazarlos es <b>obligatorio</b>.</li>
+      <li>Para cambiar una imagen, indica su <b>nombre de archivo</b> y envía la foto nueva en el tamaño sugerido o mayor.</li>
+    </ul>
+  </div>
+
+  <!-- ══════════ GLOBAL ══════════ -->
+  <div class="page-chapter" style="break-before:auto;">
+    <h2>0 · Elementos globales</h2>
+    <span class="file">Aparecen en todas las páginas</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">GL-01</span><h3>Menú de navegación</h3><span class="bwhere">Barra superior, todas las páginas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Enlaces del menú</td><td>Inicio · Servicios · Productos · Nosotros · Resultados · Contacto</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón principal</td><td>Agendar consulta</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">GL-02</span><h3>Botón flotante de WhatsApp</h3><span class="bwhere">Esquina inferior, todas las páginas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Número vinculado</td><td>+51 984 368 638 <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">GL-03</span><h3>Sección Contacto + formulario</h3><span class="bwhere">Final de Inicio, Nosotros y Productos</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Hablemos</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Tu primera consulta es <i>conversación,</i> no compromiso.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Cuéntanos qué tienes en mente. Nuestro equipo te responde en menos de 24h hábiles. <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Dirección</td><td>Comandante Jiménez 178, Magdalena del Mar, Lima <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Teléfono</td><td>(+51) 984 368 638 <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Correo</td><td>hola@viebelle.pe <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Instagram</td><td>@viebelle.clinic <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón WhatsApp</td><td>Escribir por WhatsApp</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Campos del formulario</td><td>Nombre completo · Email * · Celular · Tratamiento de interés · Mensaje</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Opciones del desplegable</td><td>Lipo 360 / LipoFast · Mamas (aumento / reducción / pexia) · Rinoplastia · Blefaroplastia / Lifting · Botox / Ácido hialurónico · Otro</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Consentimiento</td><td>Acepto recibir información de Vie Belle por correo.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón enviar</td><td>Enviar mensaje</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Mensaje de éxito</td><td>Mensaje enviado ✓ — Te contactaremos en menos de 24 horas hábiles. <span class="small muted">(solo aparece tras enviar el formulario)</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Mapa</td><td>Espacio reservado: se integrará Google Maps con la ubicación real.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">GL-04</span><h3>Pie de página (footer)</h3><span class="bwhere">Final de todas las páginas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Lema</td><td>No solo es ciencia, <i>es un arte.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Columna Contacto</td><td>Comandante Jiménez 178 · Magdalena del Mar, Lima · (+51) 984 368 638 · hola@viebelle.pe <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Newsletter</td><td>Tips, promociones y nuevos tratamientos.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Créditos</td><td>© 2026 Vie Belle. Todos los derechos reservados. — Cirugía y medicina estética · Lima, Perú</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <!-- ══════════ INICIO ══════════ -->
+  <div class="page-chapter">
+    <h2>1 · Inicio</h2>
+    <span class="file">index.html</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-01</span><h3>Portada giratoria (3 láminas)</h3><span class="bwhere">Lo primero que se ve</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Lámina 1 · etiqueta</td><td>Lipo 360</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 1 · título</td><td>Define tu figura, <i>sin complicaciones.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 1 · 3 sellos</td><td>360° (Abdomen, cintura, flancos y espalda) · Recuperación rápida · Resultados naturales</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 2 · etiqueta</td><td>Rinoplastia</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 2 · título</td><td>Armoniza tu perfil, <i>realza tu esencia.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 2 · 3 sellos</td><td>Precisión milimétrica · Recuperación guiada · Resultado que conserva tu identidad</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 3 · etiqueta</td><td>Medicina estética</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 3 · título</td><td>Belleza sin cirugía, <i>resultados visibles.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lámina 3 · 3 sellos</td><td>Sin tiempo de recuperación · Tratamientos a medida · Naturalidad en cada gesto</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón</td><td>Conoce más</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/hero-body.jpg" alt=""/><div class="fn">servicios/hero-body.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px · apaisada</div><div class="reuse">Se repite en: IN-03, RE-02 (Lipo 360), L3-01</div></div>
+      <div class="imgc"><img src="assets/servicios/svc-facial.jpg" alt=""/><div class="fn">servicios/svc-facial.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px · apaisada</div><div class="reuse">Se repite en: IN-03, RE-02 (Rinoplastia y Lifting)</div></div>
+      <div class="imgc"><img src="assets/clinica/estetica.jpg" alt=""/><div class="fn">clinica/estetica.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px · apaisada</div><div class="reuse">Se repite en: NO-06, RE-02 (Lifting)</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-02</span><h3>Panel bajo la portada (video + antes/después)</h3><span class="bwhere">Cuadro translúcido bajo IN-01</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta izquierda</td><td>Tecnología avanzada</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Resultados que <i>se notan.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Enlace</td><td>Ver cómo funciona</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Etiqueta derecha</td><td>Resultados reales</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Rótulos</td><td>Antes · Después</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/marked-abdomen.jpg" alt=""/><div class="fn">servicios/marked-abdomen.jpg</div><div class="sz">Sugerido: ≥ 1000×1250 px · vertical 4:5</div><div class="reuse">Se repite en: RE-02 (Lipo 360 y LipoFast), L3-03, L3-04</div></div>
+      <div class="imgc"><img src="assets/antes-despues/ba-before.jpg" alt=""/><div class="fn">antes-despues/ba-before.jpg</div><div class="sz">Sugerido: ≥ 800×800 px · cuadrada</div><div class="reuse">Se repite en: RE-02 (LipoFast), L3-04</div></div>
+      <div class="imgc"><img src="assets/antes-despues/ba-after.jpg" alt=""/><div class="fn">antes-despues/ba-after.jpg</div><div class="sz">Sugerido: ≥ 800×800 px · cuadrada</div><div class="reuse">Se repite en: RE-02, L3-04</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-03</span><h3>Servicios destacados</h3><span class="bwhere">3 tarjetas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Servicios destacados</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Nuestros tratamientos <i>insignia.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Tarjeta 1</td><td><b>Lipo 360</b> (Corporal) — Esculpido completo del tronco en un solo día — nuestro procedimiento insignia.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Tarjeta 2</td><td><b>Rinoplastia</b> (Facial) — Armonización del perfil nasal con técnica refinada y resultado natural.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Tarjeta 3</td><td><b>Aumento mamario</b> (Mamas) — Implantes redondos o anatómicos personalizados a tu anatomía.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Cierre</td><td>Más de 20 procedimientos disponibles — Ver todos los tratamientos <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/hero-body.jpg" alt=""/><div class="fn">servicios/hero-body.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px</div><div class="reuse">También en: IN-01, RE-02, L3-01</div></div>
+      <div class="imgc"><img src="assets/servicios/svc-facial.jpg" alt=""/><div class="fn">servicios/svc-facial.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px</div><div class="reuse">También en: IN-01, RE-02</div></div>
+      <div class="imgc"><img src="assets/servicios/svc-torso.jpg" alt=""/><div class="fn">servicios/svc-torso.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3</div><div class="reuse">También en: RE-02 (Aumento mamario)</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-04</span><h3>Resultados reales (antes y después)</h3><span class="bwhere">Pestañas con 4 casos</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Resultados reales</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Antes y después. <i>Sin filtros, sin retoque.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Caso Lipo 360</td><td>Esculpido completo del tronco en una sola sesión.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Caso Rinoplastia</td><td>Armonización del perfil nasal con técnica refinada.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Caso Aumento mamario</td><td>Implantes anatómicos personalizados.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Caso Blefaroplastia</td><td>Rejuvenecimiento de párpados superior e inferior.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Nota legal</td><td>* Imágenes referenciales. La galería real se publicará con consentimiento expreso de cada paciente.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque — nomenclatura exacta de los 8 archivos (un par antes/después por caso) <span class="flag">⚠ REFERENCIALES — reemplazar por casos reales</span></div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/antes-despues/lipo360-before.jpg" alt=""/><div class="fn">antes-despues/lipo360-before.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en L3-04</div></div>
+      <div class="imgc"><img src="assets/antes-despues/lipo360-after.jpg" alt=""/><div class="fn">antes-despues/lipo360-after.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en L3-04</div></div>
+      <div class="imgc"><img src="assets/antes-despues/rinoplastia-before.jpg" alt=""/><div class="fn">antes-despues/rinoplastia-before.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+      <div class="imgc"><img src="assets/antes-despues/rinoplastia-after.jpg" alt=""/><div class="fn">antes-despues/rinoplastia-after.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+      <div class="imgc"><img src="assets/antes-despues/mamario-before.jpg" alt=""/><div class="fn">antes-despues/mamario-before.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+      <div class="imgc"><img src="assets/antes-despues/mamario-after.jpg" alt=""/><div class="fn">antes-despues/mamario-after.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+      <div class="imgc"><img src="assets/antes-despues/blefaro-before.jpg" alt=""/><div class="fn">antes-despues/blefaro-before.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+      <div class="imgc"><img src="assets/antes-despues/blefaro-after.jpg" alt=""/><div class="fn">antes-despues/blefaro-after.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">También en RE-02</div></div>
+    </div>
+    <p class="note">Este mismo bloque se repite íntegro en la página Resultados (RE-03).</p>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-05</span><h3>Nosotros (invitación)</h3><span class="bwhere">Foto + texto</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Nosotros</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Doce años perfeccionando <i>un mismo oficio.</i> <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Vie Belle es la convicción de un solo cirujano y un equipo dedicado: que la estética debe respetar la singularidad de cada cuerpo y cada rostro.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón</td><td>Conocer Vie Belle</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/doctor/dr-ortega.jpg" alt=""/><div class="fn">doctor/dr-ortega.jpg</div><div class="sz">Sugerido: ≥ 1200×1500 px · vertical 4:5</div><div class="reuse">Se repite en: NO-03, RE-04</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-06</span><h3>Testimonios de pacientes</h3><span class="bwhere">3 citas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Título</td><td>Historias que cuentan <i>más que cifras.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Testimonio 1</td><td>"Me sentí escuchada desde la primera consulta. El resultado se ve como yo, solo que más libre." — Valeria S., 23 años · Rinoplastia <span class="flag">⚠ FICTICIO — reemplazar por testimonio real</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Testimonio 2</td><td>"El equipo me acompañó en cada paso. A los 3 meses ya estaba de vuelta haciendo deporte." — Mariana L., 28 años · Lipo 360 <span class="flag">⚠ FICTICIO — reemplazar por testimonio real</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Testimonio 3</td><td>"No quería verme operada. Vie Belle entiende el equilibrio entre estética y naturalidad." — Camila R., 31 años · Botox + Á. Hial. <span class="flag">⚠ FICTICIO — reemplazar por testimonio real</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">IN-07</span><h3>Productos destacados</h3><span class="bwhere">4 tarjetas · detalle completo en PR-03</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Productos destacados</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Cuidado que continúa <i>en casa.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Productos mostrados</td><td>Faja larga compresión 360 · Bloqueador SPF50+ Vie · Brasier postquirúrgico · Limpiador facial post-tx (ver textos y precios en PR-03)</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Cierre</td><td>Skincare, fajas y accesorios postoperatorios — Ver todos los productos</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <!-- ══════════ SERVICIOS ══════════ -->
+  <div class="page-chapter">
+    <h2>2 · Servicios</h2>
+    <span class="file">servicios.html</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-01</span><h3>Cabecera</h3><span class="bwhere">Arriba de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Cirugía &amp; medicina estética</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Catálogo completo de <i>tratamientos.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Cada procedimiento está pensado para realzar tu belleza natural — no para cambiarte. Conoce todos los tratamientos que ofrecemos.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-02</span><h3>Introducción del catálogo</h3><span class="bwhere">Antes de las pestañas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Catálogo completo</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Todos nuestros <i>tratamientos.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Resumen pestaña Quirúrgicos</td><td>Procedimientos de día y de mayor alcance, ejecutados en quirófano por el Dr. Ortega.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Resumen pestaña No quirúrgicos</td><td>Tratamientos faciales invasivos y no invasivos para mantener tu resultado.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-03</span><h3>Quirúrgicos · Corporal</h3><span class="bwhere">Pestaña 01, primera lista</span></div>
+    <table class="tx">
+      <tr><th>Servicio</th><th>Descripción actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">LipoFast</td><td>Lipoescultura express de zonas específicas.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lipo 360</td><td>Esculpido completo del tronco en un solo día. <span class="muted small">(enlaza a su página propia — cap. 6)</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Aumento mamario</td><td>Implantes redondos o anatómicos a medida.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Levantamiento mamario</td><td>Pexia para devolver firmeza y forma.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Reducción mamaria</td><td>Alivio físico y resultado estético natural.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-04</span><h3>Quirúrgicos · Facial</h3><span class="bwhere">Pestaña 01, segunda lista</span></div>
+    <table class="tx">
+      <tr><th>Servicio</th><th>Descripción actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Blefaroplastia</td><td>Rejuvenecimiento de párpados superior e inferior.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Rinoplastia</td><td>Armonización del perfil nasal.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lifting facial</td><td>Resultados naturales, sin efecto tensionado.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-05</span><h3>No quirúrgicos · Inyectables</h3><span class="bwhere">Pestaña 02, primera lista</span></div>
+    <table class="tx">
+      <tr><th>Servicio</th><th>Descripción actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Botox</td><td>Suaviza líneas de expresión sin congelar.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Ácido hialurónico</td><td>Volumen y contorno en labios, pómulos, mentón.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bioestimuladores</td><td>Activan colágeno para una piel firme.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">SE-06</span><h3>No quirúrgicos · No invasivos</h3><span class="bwhere">Pestaña 02, segunda lista</span></div>
+    <table class="tx">
+      <tr><th>Servicio</th><th>Descripción actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Limpieza profunda</td><td>Ritual facial profesional con extracción.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Peelings químicos</td><td>Renueva textura, mancha y luminosidad.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Radiofrecuencia</td><td>Tensa y redefine sin agujas.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <p class="note"><b>Importante:</b> si la clínica ofrece más servicios que no figuran en SE-03 a SE-06, enlistarlos con el mismo detalle: <b>nombre del servicio + descripción corta (1 línea) + grupo al que pertenece</b> (Corporal, Facial, Inyectables o No invasivos). Con eso los agregamos al catálogo con el mismo formato.</p>
+  </div>
+
+  <!-- ══════════ PRODUCTOS ══════════ -->
+  <div class="page-chapter">
+    <h2>3 · Productos</h2>
+    <span class="file">productos.html</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">PR-01</span><h3>Cabecera</h3><span class="bwhere">Arriba de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Tienda Vie Belle</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Cuidado profesional <i>para tu casa.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Fajas postquirúrgicas, skincare y accesorios cuidadosamente seleccionados por nuestro equipo para acompañar tu recuperación o complementar tu rutina diaria.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">PR-02</span><h3>Introducción de la tienda</h3><span class="bwhere">Antes del carrusel</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Tienda</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Productos para tu <i>recuperación y cuidado.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Filtros</td><td>Todos · Cuidado solar · Skincare · Postoperatorio</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">PR-03</span><h3>Catálogo de productos (6)</h3><span class="bwhere">Carrusel · 4 de ellos también en IN-07</span></div>
+    <table class="tx">
+      <tr><th>Producto</th><th>Categoría y precio actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Bloqueador SPF50+ Vie</td><td>Cuidado solar — S/ 120 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Limpiador facial post-tx</td><td>Skincare — S/ 95 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Faja postquirúrgica corta</td><td>Postoperatorio — S/ 220 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Faja larga compresión 360</td><td>Postoperatorio — S/ 285 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Brasier postquirúrgico</td><td>Postoperatorio — S/ 180 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Gafas protección post-blefaro</td><td>Postoperatorio — S/ 80 <span class="flag">⚠ VALIDAR PRECIO Y NOMBRE</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque (fotografías referenciales de producto) <span class="flag">⚠ Reemplazar por fotos reales de los productos</span></div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/productos/prod-bloqueador.jpg" alt=""/><div class="fn">productos/prod-bloqueador.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">También en IN-07</div></div>
+      <div class="imgc"><img src="assets/productos/prod-limpiador.jpg" alt=""/><div class="fn">productos/prod-limpiador.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">También en IN-07</div></div>
+      <div class="imgc"><img src="assets/productos/prod-faja.jpg" alt=""/><div class="fn">productos/prod-faja.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">Solo en Productos</div></div>
+      <div class="imgc"><img src="assets/productos/prod-faja-larga.jpg" alt=""/><div class="fn">productos/prod-faja-larga.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">También en IN-07</div></div>
+      <div class="imgc"><img src="assets/productos/prod-brasier.jpg" alt=""/><div class="fn">productos/prod-brasier.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">También en IN-07</div></div>
+      <div class="imgc"><img src="assets/productos/prod-gafas.jpg" alt=""/><div class="fn">productos/prod-gafas.jpg</div><div class="sz">Sugerido: ≥ 1200×900 px · 4:3, fondo limpio</div><div class="reuse">Solo en Productos</div></div>
+    </div>
+    <p class="note"><b>Importante:</b> si hay más productos a la venta que no figuran en esta lista, enlistarlos con el mismo detalle: <b>nombre + categoría (Cuidado solar / Skincare / Postoperatorio u otra) + precio + foto del producto</b> (≥ 1200×900 px, fondo limpio). Con eso los agregamos a la tienda con el mismo formato.</p>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">PR-04</span><h3>Cierre de tienda</h3><span class="bwhere">Final de la sección</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Texto</td><td>Tienda online próximamente</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón</td><td>Reservar por WhatsApp</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <!-- ══════════ NOSOTROS ══════════ -->
+  <div class="page-chapter">
+    <h2>4 · Nosotros</h2>
+    <span class="file">nosotros.html</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-01</span><h3>Portada</h3><span class="bwhere">Arriba de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Nosotros</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Más de diez años <i>esculpiendo confianza.</i> <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Somos un centro especializado en cirugía y medicina estética. Cada procedimiento está pensado para realzar tu belleza natural — con técnica refinada, criterio estético y un acompañamiento integral antes, durante y después.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Métricas</td><td>+10 Años de experiencia · 4200+ Procedimientos · 98% Satisfacción <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Pie de foto</td><td>Fundador — Dr. David Ortega — Cirujano plástico — SAPS · ICBS <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/doctor/dr-crop.jpg" alt=""/><div class="fn">doctor/dr-crop.jpg</div><div class="sz">Sugerido: ≥ 1200×1500 px · vertical 4:5</div><div class="reuse">Solo en esta página</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-02</span><h3>Nuestro espacio</h3><span class="bwhere">4 tarjetas con iconos</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Nuestro espacio — Una clínica diseñada para <i>cuidarte en cada detalle.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Recepción</td><td>Un espacio sereno y discreto donde inicia cada experiencia Vie Belle.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Consultorio</td><td>Privacidad y luz natural para tu evaluación personalizada con el especialista.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Quirófano</td><td>Tecnología de última generación y protocolos de seguridad certificados.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Sala post-operatoria</td><td>Comodidad y acompañamiento para una recuperación tranquila y cuidada.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-03</span><h3>El cirujano</h3><span class="bwhere">Foto + credenciales</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>El cirujano — Dr. David Ortega. <i>Doce años, una misma filosofía.</i> <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Cita</td><td>"Mi compromiso no es transformar a mis pacientes — es ayudarlos a reconocerse en su mejor versión. La cirugía es una herramienta; la sensibilidad estética es lo que define el resultado." <span class="flag">⚠ VALIDAR — cita redactada con IA</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Credencial 1</td><td>Cirujano plástico certificado — Universidad Nacional Mayor de San Marcos <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Credencial 2</td><td>Miembro activo SAPS (Sociedad de Cirugía Plástica del Perú) <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Credencial 3</td><td>International Board of Cosmetic Surgery (ICBS) <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Credencial 4</td><td>Especialista en Lipo 360 y armonización facial <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Credencial 5</td><td>Formación continua en Colombia, Brasil y México <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Sello sobre la foto</td><td>desde 2013 <span class="flag">⚠ VALIDAR DATO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/doctor/dr-ortega.jpg" alt=""/><div class="fn">doctor/dr-ortega.jpg</div><div class="sz">Sugerido: ≥ 1200×1500 px · vertical 4:5</div><div class="reuse">También en IN-05, RE-04</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-04</span><h3>Filosofía (4 principios)</h3><span class="bwhere">Tarjetas numeradas</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Filosofía — Cuatro principios que <i>guían cada decisión.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">01 Seguridad</td><td>Quirófano certificado, anestesiólogo titulado y protocolos internacionales en cada procedimiento.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">02 Modernidad</td><td>Técnicas y tecnología de vanguardia — formación continua del equipo en Latinoamérica y Europa.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">03 Naturalidad</td><td>Cada resultado se diseña para respetar la anatomía única del paciente. No transformamos, realzamos.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">04 Elegancia</td><td>Una experiencia cuidada en cada detalle, desde la primera consulta hasta el control post-operatorio.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-05</span><h3>Equipo médico</h3><span class="bwhere">4 tarjetas con iniciales</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Equipo médico — Un equipo de especialistas que <i>comparten una misma vocación.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Miembro 1</td><td>Dr. David Ortega — Cirujano plástico (Fundador)</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Miembro 2</td><td>Dra. C. Rivas — Medicina estética facial (No quirúrgico) <span class="flag">⚠ NOMBRE FICTICIO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Miembro 3</td><td>Lic. M. Quispe — Postoperatorio y faja-terapia (Cuidado) <span class="flag">⚠ NOMBRE FICTICIO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Miembro 4</td><td>Lic. A. Ríos — Cosmetología avanzada (Cosmetología) <span class="flag">⚠ NOMBRE FICTICIO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <p class="note">Las tarjetas muestran iniciales (sin foto). Si prefieren fotos reales del equipo, enviarlas indicando este bloque.</p>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">NO-06</span><h3>Invitación final</h3><span class="bwhere">Banda azul con foto</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Tu primera consulta</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>¿Listo para conocer <i>nuestro espacio?</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Agenda una conversación sin compromiso. Te recibimos en nuestra sede de Magdalena del Mar.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botones</td><td>Agendar consulta · Escribir por WhatsApp</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/clinica/estetica.jpg" alt=""/><div class="fn">clinica/estetica.jpg</div><div class="sz">Sugerido: ≥ 1600×1200 px · apaisada 4:3</div><div class="reuse">También en IN-01, RE-02 · Idealmente reemplazar por foto de la fachada/interior real</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESULTADOS ══════════ -->
+  <div class="page-chapter">
+    <h2>5 · Resultados</h2>
+    <span class="file">resultados.html</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">RE-01</span><h3>Portada</h3><span class="bwhere">Arriba de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Resultados</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>El trabajo <i>habla por sí mismo.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Una mirada al oficio de Vie Belle — los procedimientos que realizamos, nuestro método y los resultados que cuidamos junto a cada paciente.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botones</td><td>Ver galería · Agendar consulta</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">RE-02</span><h3>Galería de procedimientos (6 tarjetas)</h3><span class="bwhere">Cada tarjeta rota 3 fotos</span></div>
+    <table class="tx">
+      <tr><th>Procedimiento</th><th>Descripción actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Lipo 360<br/><span class="small muted">Corporal · Quirúrgico</span></td><td>Esculpido completo del tronco — flancos, abdomen y espalda — en una sola sesión. El procedimiento insignia del Dr. Ortega.<br/><span class="small muted">Fotos: hero-body, marked-abdomen, ba-after</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">LipoFast<br/><span class="small muted">Corporal · Quirúrgico</span></td><td>Lipoescultura express en zonas específicas. Ideal para retoques puntuales con tiempo de recuperación reducido.<br/><span class="small muted">Fotos: marked-abdomen, ba-before, ba-after</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Aumento mamario<br/><span class="small muted">Mamas · Quirúrgico</span></td><td>Implantes redondos o anatómicos seleccionados a la medida del paciente. Resultados naturales y proporcionados.<br/><span class="small muted">Fotos: svc-torso, mamario-before, mamario-after</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Rinoplastia<br/><span class="small muted">Facial · Quirúrgico</span></td><td>Armonización del perfil nasal con técnica refinada. El objetivo es un resultado que conserve tu identidad facial.<br/><span class="small muted">Fotos: svc-facial, rinoplastia-before, rinoplastia-after</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Blefaroplastia<br/><span class="small muted">Facial · Quirúrgico</span></td><td>Rejuvenecimiento de párpado superior e inferior. Mirada descansada sin cambios drásticos en la expresión.<br/><span class="small muted">Fotos: facial-eyes, blefaro-before, blefaro-after</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Lifting facial<br/><span class="small muted">Facial · Quirúrgico</span></td><td>Resultados naturales sin la tensión del lifting tradicional. Trabajo en planos profundos para una apariencia armónica.<br/><span class="small muted">Fotos: svc-facial, facial-eyes, estetica</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imagen nueva de este bloque (las demás ya aparecen en bloques anteriores)</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/facial-eyes.jpg" alt=""/><div class="fn">servicios/facial-eyes.jpg</div><div class="sz">Sugerido: ≥ 1200×800 px · apaisada 3:2</div><div class="reuse">En tarjetas Blefaroplastia y Lifting</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">RE-03</span><h3>Antes y después</h3><span class="bwhere">Mismo bloque que IN-04</span></div>
+    <p class="note">Es una repetición exacta del bloque IN-04 del Inicio (mismas pestañas, textos e imágenes). Cualquier cambio ahí se refleja aquí.</p>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">RE-04</span><h3>Cita del cirujano</h3><span class="bwhere">Foto + cita</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta</td><td>Filosofía del cirujano</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Cita</td><td>"Cada cuerpo cuenta una historia. <i>Mi trabajo</i> es escucharla y devolverla en su mejor versión — nunca cambiarla por otra." <span class="flag">⚠ VALIDAR — cita redactada con IA</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Firma</td><td>Dr. David Ortega — Fundador · Vie Belle</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">RE-05</span><h3>Cierre</h3><span class="bwhere">Banda final</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Tu caso también — Cada resultado <i>empieza con una consulta.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botones</td><td>Agendar consulta · WhatsApp</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <!-- ══════════ LIPO 360 ══════════ -->
+  <div class="page-chapter">
+    <h2>6 · Servicio: Lipo 360</h2>
+    <span class="file">servicio-lipo360.html — modelo para futuras páginas de servicio</span>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-01</span><h3>Portada</h3><span class="bwhere">Arriba de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Ruta</td><td>Servicios / Corporal / Lipo 360</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Etiqueta</td><td>Corporal · Quirúrgico</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Título</td><td>Define tu figura, <i>sin complicaciones.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Lipo 360 es nuestra técnica insignia de lipoescultura circunferencial: esculpe abdomen, cintura, flancos y espalda baja en una sola sesión para devolver armonía y proporción a tu silueta, con resultados de aspecto natural.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">3 sellos</td><td>360° (Tronco completo en una sesión) · Recuperación guiada y acompañada · Resultados naturales y duraderos</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botón</td><td>Agendar consulta</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/hero-body.jpg" alt=""/><div class="fn">servicios/hero-body.jpg</div><div class="sz">Sugerido: ≥ 1800×1250 px · apaisada</div><div class="reuse">También en IN-01, IN-03, RE-02</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-02</span><h3>En qué consiste</h3><span class="bwhere">Cuerpo de texto principal</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>En qué consiste — Un abordaje integral del contorno, <i>no una corrección aislada.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Párrafo 1</td><td>Lipo 360 es una técnica avanzada de lipoescultura que trata el tronco de manera circunferencial. A diferencia de la liposucción tradicional —enfocada en una zona específica— este procedimiento redefine el abdomen, la cintura, los flancos y la espalda baja como un conjunto, logrando transiciones suaves y una silueta equilibrada vista desde cualquier ángulo. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Párrafo 2</td><td>El objetivo no es la pérdida de peso, sino la redefinición de proporciones. Mediante cánulas de fino calibre, el cirujano aspira los depósitos de grasa resistentes y, cuando el caso lo amerita, los reposiciona para resaltar la curvatura natural del cuerpo. El resultado busca verse armónico y nunca artificial. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Beneficios (4)</td><td>Definición de la cintura y el abdomen en un solo acto quirúrgico. · Tratamiento circunferencial: armonía vista de frente, perfil y espalda. · Incisiones milimétricas que se disimulan en pliegues naturales. · Resultados duraderos al mantener un peso y hábitos estables. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿Para quién?</td><td>El procedimiento ofrece sus mejores resultados en personas con peso estable, buena calidad y elasticidad de la piel, y depósitos de grasa localizados que no responden a la dieta ni al ejercicio. Toda candidatura se confirma en consulta presencial, donde evaluamos tu anatomía, historia clínica y expectativas para definir un plan a tu medida. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-03</span><h3>Columna lateral</h3><span class="bwhere">A la derecha del texto (web)</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Tarjeta</td><td><b>Evaluación personalizada</b> — Cada cuerpo es distinto. Agenda una consulta y diseñamos un plan a tu medida, sin compromiso. — Botón: Agendar consulta</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+    <div class="imgs-title">Imágenes de este bloque</div>
+    <div class="imgs">
+      <div class="imgc"><img src="assets/servicios/marked-abdomen.jpg" alt=""/><div class="fn">servicios/marked-abdomen.jpg</div><div class="sz">Sugerido: ≥ 1000×1250 px · vertical 4:5</div><div class="reuse">También en IN-02, RE-02, L3-04</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-04</span><h3>Antes y después (3 casos)</h3><span class="bwhere">Panel translúcido</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Resultados reales — Antes y <i>después.</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Pestañas</td><td>Caso 01 · Caso 02 · Caso 03 <span class="flag">⚠ FOTOS REFERENCIALES — reemplazar por casos reales</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Nota legal</td><td>* Imágenes referenciales. La galería de casos reales se publicará con consentimiento expreso de cada paciente.</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-05</span><h3>Preguntas frecuentes (6)</h3><span class="bwhere">Acordeón</span></div>
+    <table class="tx">
+      <tr><th>Pregunta</th><th>Respuesta actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">¿Soy candidata a Lipo 360?</td><td>Los candidatos ideales mantienen un peso estable, gozan de buen estado de salud general y presentan depósitos de grasa localizada resistentes a dieta y ejercicio. La indicación definitiva siempre surge de una evaluación presencial donde se valoran antecedentes médicos, calidad de la piel y expectativas. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿Es lo mismo que una liposucción tradicional?</td><td>No. La liposucción convencional trata zonas aisladas; Lipo 360 aborda el tronco de forma circunferencial —abdomen, cintura, flancos y espalda baja— en un mismo acto quirúrgico, buscando una transición armónica del contorno en lugar de una corrección puntual. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿Cuánto dura la intervención y la internación?</td><td>La cirugía toma entre 4 y 5 horas bajo anestesia general. En la mayoría de los casos es un procedimiento ambulatorio: la paciente egresa el mismo día con su faja de compresión y las indicaciones de cuidado. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿Cómo es el postoperatorio?</td><td>Las primeras 72 horas requieren reposo relativo. La faja de compresión es de uso continuo durante las primeras semanas. Programamos controles a los 7, 15, 30 y 90 días, y de ser necesario, sesiones de drenaje y faja-terapia para optimizar el resultado. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿Cuándo se aprecia el resultado definitivo?</td><td>Los cambios son visibles desde las primeras semanas, pero el contorno final se estabiliza entre los 3 y 6 meses, cuando la inflamación cede por completo y los tejidos se adaptan a su nueva forma. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">¿El resultado es permanente?</td><td>Las células grasas removidas no se regeneran. Manteniendo un peso estable y hábitos saludables, el resultado es duradero en el tiempo. <span class="flag">⚠ VALIDAR TEXTO MÉDICO</span></td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="blk">
+    <div class="bhead"><span class="bcode">L3-06</span><h3>Cierre</h3><span class="bwhere">Final de la página</span></div>
+    <table class="tx">
+      <tr><th>Elemento</th><th>Texto actual</th><th>Observaciones</th></tr>
+      <tr><td class="el">Etiqueta / título</td><td>Da el primer paso — ¿Es Lipo 360 <i>para ti?</i></td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Bajada</td><td>Conversemos. En tu primera consulta evaluamos tu caso de forma personalizada y resolvemos todas tus inquietudes.</td><td class="obs"><div class="obs-line"></div></td></tr>
+      <tr><td class="el">Botones</td><td>Agendar consulta · Escribir por WhatsApp</td><td class="obs"><div class="obs-line"></div></td></tr>
+    </table>
+  </div>
+
+  <p class="note" style="margin-top:24pt; border-top:1px solid var(--linea); padding-top:10pt;">Fin del manual. Cualquier corrección: indicar código de bloque + elemento (ej. "NO-03, Credencial 2") y el texto nuevo. Para imágenes: nombre de archivo + foto de reemplazo. — Desarrollado por Datasuyo.</p>
+
+</doc-page>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0D1B2A"/><text x="50" y="58" font-family="Georgia,serif" font-size="26" fill="#FAF7F2" text-anchor="middle">VB</text></svg>
+</template>
+<script src="doc-page.js"></script>
+<script>
+(function(){
+  // Observaciones editables con guardado automático (localStorage)
+  var KEY = 'vb-manual-obs';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+
+  var cells = document.querySelectorAll('td.obs');
+  cells.forEach(function(td, i){
+    // localizar código de bloque + etiqueta de fila para una clave estable
+    var blk = td.closest('.blk');
+    var code = blk ? (blk.querySelector('.bcode') || {}).textContent || 'GEN' : 'GEN';
+    var row = td.parentElement;
+    var label = (row.querySelector('td.el') || {}).textContent || ('fila' + i);
+    var k = (code + '|' + label).trim().slice(0, 80);
+
+    var ed = document.createElement('span');
+    ed.className = 'obs-edit';
+    ed.contentEditable = 'true';
+    ed.spellcheck = false;
+    if (saved[k]) ed.textContent = saved[k];
+    td.innerHTML = '';
+    td.appendChild(ed);
+
+    ed.addEventListener('input', function(){
+      saved[k] = ed.textContent;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

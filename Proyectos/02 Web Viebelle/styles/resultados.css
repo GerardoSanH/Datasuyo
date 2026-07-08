@@ -1,0 +1,170 @@
+/* ─── RESULTADOS — página completa ─────────────────────────────────── */
+
+/* HERO con imagen de fondo */
+.res-hero {
+  position: relative;
+  min-height: calc(100vh - 96px);
+  display: flex; align-items: center;
+  overflow: hidden;
+  color: var(--vb-bone);
+}
+.res-hero-bg {
+  position: absolute; inset: 0;
+}
+.res-hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: nos-ken-burns 16s ease-in-out infinite alternate;
+}
+.res-hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, rgba(13, 27, 42,0.92) 0%, rgba(13, 27, 42,0.65) 55%, rgba(13, 27, 42,0.25) 100%),
+    linear-gradient(180deg, transparent 70%, rgba(13, 27, 42,0.7) 100%);
+}
+.res-hero-content {
+  position: relative; z-index: 2;
+  max-width: 680px;
+  padding-block: clamp(80px, 12vw, 160px);
+}
+.res-hero-content .eyebrow { color: var(--vb-gold); }
+.res-hero-content h1 {
+  font-size: clamp(44px, 7vw, 104px);
+  margin: 16px 0 24px;
+  line-height: 1.02;
+  font-family: var(--ff-display);
+}
+.res-hero-content em { color: var(--vb-gold); font-style: italic; }
+.res-hero-content p {
+  font-size: 18px; opacity: 0.9;
+  max-width: 52ch; margin: 0 0 36px;
+}
+.res-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* GALERÍA de procedimientos */
+.res-galeria {
+  background: var(--vb-bone);
+  padding-block: clamp(80px, 10vw, 140px);
+}
+.res-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px)  { .res-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .res-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.res-card {
+  background: var(--vb-white);
+  border: 1px solid var(--vb-line);
+  display: flex; flex-direction: column;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.res-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(13, 27, 42,0.1); }
+
+.res-card-img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+}
+.res-card-img-wrap .vb-rotator { width: 100%; height: 100%; }
+.res-card-tag {
+  position: absolute; top: 16px; left: 16px;
+  background: rgba(13, 27, 42,0.9); color: var(--vb-bone);
+  padding: 6px 12px;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+  z-index: 3;
+}
+
+.res-card-body {
+  padding: 28px 28px 32px;
+  display: flex; flex-direction: column; gap: 12px;
+  flex: 1;
+}
+.res-card-body h3 { margin: 0; font-size: 28px; }
+.res-card-body p { margin: 0; opacity: 0.75; font-size: 14.5px; line-height: 1.6; }
+
+/* MÉTODO — 4 pasos */
+.res-metodo {
+  background: var(--vb-cream);
+  padding-block: clamp(80px, 10vw, 140px);
+}
+.res-metodo-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px)  { .res-metodo-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .res-metodo-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.res-paso {
+  background: var(--vb-bone);
+  border: 1px solid var(--vb-line);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: transform .35s ease;
+}
+.res-paso:hover { transform: translateY(-4px); }
+.res-paso-img { aspect-ratio: 4/3; }
+.res-paso-img img { transition: transform .6s ease; }
+.res-paso:hover .res-paso-img img { transform: scale(1.04); }
+.res-paso-body {
+  padding: 28px 28px 32px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.res-paso-num {
+  font-size: 36px;
+  color: var(--vb-gold);
+  line-height: 1;
+}
+.res-paso-body h3 { margin: 4px 0 6px; font-size: 24px; }
+.res-paso-body p { margin: 0; opacity: 0.74; font-size: 14.5px; line-height: 1.6; }
+
+/* CITA del cirujano */
+.res-cita {
+  background: var(--vb-navy); color: var(--vb-bone);
+  padding-block: clamp(80px, 10vw, 140px);
+}
+.res-cita .eyebrow { color: var(--vb-gold); }
+.res-cita-grid {
+  display: grid; gap: 56px;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .res-cita-grid { grid-template-columns: 1fr 1.4fr; gap: 80px; }
+}
+.res-cita-photo {
+  border: 1px solid rgba(245,239,231,0.2);
+  padding: 12px;
+  background: rgba(245,239,231,0.02);
+}
+.res-cita-photo img { aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+.res-cita-copy blockquote {
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.3;
+  margin: 16px 0 32px;
+  max-width: 22ch;
+}
+.res-cita-copy em { color: var(--vb-gold); font-style: italic; }
+.res-cita-sign strong { display: block; font-size: 17px; }
+.res-cita-sign span { font-size: 12px; opacity: 0.7; }
+
+/* CTA */
+.res-cta {
+  background: var(--vb-bone);
+  padding-block: clamp(60px, 8vw, 100px);
+}
+.res-cta-inner {
+  display: grid; gap: 28px;
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .res-cta-inner { grid-template-columns: 1.4fr auto; gap: 64px; align-items: end; }
+}
+.res-cta-inner h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.05;
+  margin: 12px 0 0;
+  max-width: 24ch;
+}
+.res-cta-inner em { color: var(--vb-gold); font-style: italic; }
+.res-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
